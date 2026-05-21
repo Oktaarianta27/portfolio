@@ -129,9 +129,9 @@ export default function Contact() {
             {/* Social icons */}
             <div className="flex gap-3">
               {[
-                { icon: 'in', href: '#', label: 'LinkedIn' },
-                { icon: 'gh', href: '#', label: 'GitHub' },
-                { icon: 'tw', href: '#', label: 'Twitter' },
+                { icon: 'in', href: 'https://www.linkedin.com/in/iwayanoktaarianta/', label: 'LinkedIn' },
+                { icon: 'gh', href: 'https://github.com/Oktaarianta27', label: 'GitHub' },
+                { icon: 'ig', href: 'https://www.instagram.com/oktaariantaa/', label: 'Instagram' },
               ].map((s) => (
                 <a
                   key={s.label}
