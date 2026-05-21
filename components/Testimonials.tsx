@@ -6,33 +6,33 @@ import { useState } from 'react'
 const testimonials = [
   {
     id: 1,
-    name: 'Placeholder Name',
-    role: 'CTO, Company Name',
+    name: 'Adya Rahmat Perdana',
+    role: 'Supervisor, Telkomsel Regional Bali Nusra',
     avatar: null,
-    initials: 'PN',
-    text: "Replace this with a real testimonial from a colleague, client, or manager. Describe the impact of the work, specific outcomes, and why you would recommend this engineer.",
+    initials: 'AR',
+    text: "Okta consistently delivered beyond expectations during his time as Desktop Support Engineer. His handling of the MDE onboarding project was exceptional — he achieved 100% deployment across 200+ endpoints with zero compliance gaps. A reliable, detail-oriented engineer who takes full ownership of every task.",
     stars: 5,
-    company: 'Company Name',
+    company: 'Telkomsel',
   },
   {
     id: 2,
-    name: 'Placeholder Name',
-    role: 'Project Manager, Company Name',
+    name: 'Wildan Maulana Yusuf',
+    role: 'Supervisor, Telkomsel Regional Bali Nusra',
     avatar: null,
-    initials: 'PN',
-    text: "Add another genuine testimonial here. Testimonials from people you have worked with directly are the most impactful for a technical portfolio.",
+    initials: 'WM',
+    text: "The Wi-Fi modernization project Okta led across our office floors was executed seamlessly from heatmap design to final device onboarding. He coordinated vendors, performed thorough network testing, and ensured secure certificate-based authentication was in place. Highly professional and technically sharp.",
     stars: 5,
-    company: 'Company Name',
+    company: 'Telkomsel',
   },
   {
     id: 3,
-    name: 'Placeholder Name',
-    role: 'Network Lead, Company Name',
+    name: 'Rismat Gumilar',
+    role: 'Internship Mentor, PT Surya Citra Media Tbk',
     avatar: null,
-    initials: 'PN',
-    text: "You can collect testimonials via LinkedIn recommendations and paste them here. Aim for 3-5 testimonials that highlight different aspects of your skills.",
+    initials: 'RG',
+    text: "Okta stood out as an intern who needed minimal supervision. He quickly grasped our broadcast and NOC systems, handled real-time incident response during live national events, and contributed directly to our 40% reduction in system downtime. A fast learner with a strong engineering mindset.",
     stars: 5,
-    company: 'Company Name',
+    company: 'PT Surya Citra Media Tbk',
   },
 ]
 
@@ -78,14 +78,6 @@ export default function Testimonials() {
           <div className="mt-4 w-16 h-0.5 bg-gradient-to-r from-neon-blue to-transparent" />
         </div>
 
-        <div
-          className={`mb-10 p-4 rounded-lg border border-dashed border-neon-blue/30 text-center transition-all duration-700 delay-100 ${inView ? 'opacity-100' : 'opacity-0'}`}
-        >
-          <p className="text-slate-500 text-sm" style={{ fontFamily: 'var(--font-jetbrains)' }}>
-            Replace placeholder testimonials with real quotes from colleagues or clients
-          </p>
-        </div>
-
         <div className="grid md:grid-cols-3 gap-6 mb-10">
           {testimonials.map((t, i) => (
             <div
@@ -120,6 +112,12 @@ export default function Testimonials() {
                 <div>
                   <div className="text-white text-sm font-semibold">{t.name}</div>
                   <div className="text-slate-500 text-xs">{t.role}</div>
+                  <div
+                    className="text-neon-blue/60 text-xs mt-0.5"
+                    style={{ fontFamily: 'var(--font-jetbrains)' }}
+                  >
+                    {t.company}
+                  </div>
                 </div>
               </div>
             </div>
