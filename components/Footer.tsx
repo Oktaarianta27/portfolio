@@ -8,14 +8,14 @@ export default function Footer() {
           className="text-xl font-bold neon-text-sm tracking-widest"
           style={{ fontFamily: 'var(--font-orbitron)' }}
         >
-          OA<span className="text-white/20">_</span>
+          OA<span className="text-white/20"></span>
         </div>
 
         <p
           className="text-slate-600 text-xs text-center"
           style={{ fontFamily: 'var(--font-jetbrains)' }}
         >
-          © {year} Okta Arianta · Built with Next.js &amp; Tailwind CSS
+          © {year} Okta Arianta
         </p>
 
         <div className="flex gap-6">

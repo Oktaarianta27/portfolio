@@ -4,11 +4,9 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
 const roles = [
-  'Desktop Support Engineer',
-  'Telecommunication Engineer',
-  'IT Professional',
+  'Desktop Engineer',
+  'Telecom Engineer',
   'Cybersecurity Enthusiast',
-  'AI & Robotics Enthusiast',
 ]
 
 export default function Hero() {
@@ -17,26 +15,36 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
-    const currentRole = roles[roleIndex]
-    const speed = isDeleting ? 60 : 100
+  const currentRole = roles[roleIndex]
+  const speed = isDeleting ? 70 : 100
 
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setDisplayText(currentRole.slice(0, displayText.length + 1))
-        if (displayText.length === currentRole.length - 1) {
-          setTimeout(() => setIsDeleting(true), 1800)
-        }
-      } else {
-        setDisplayText(currentRole.slice(0, displayText.length - 1))
-        if (displayText.length === 0) {
-          setIsDeleting(false)
-          setRoleIndex((prev) => (prev + 1) % roles.length)
-        }
+  const timer = setTimeout(() => {
+    if (!isDeleting) {
+      const nextText = currentRole.slice(0, displayText.length + 1)
+
+      setDisplayText(nextText)
+
+      // Finished typing
+      if (nextText === currentRole) {
+        setTimeout(() => {
+          setIsDeleting(true)
+        }, 1800)
       }
-    }, speed)
+    } else {
+      const nextText = currentRole.slice(0, displayText.length - 1)
 
-    return () => clearTimeout(timer)
-  }, [displayText, isDeleting, roleIndex])
+      setDisplayText(nextText)
+
+      // Finished deleting
+      if (nextText === '') {
+        setIsDeleting(false)
+        setRoleIndex((prev) => (prev + 1) % roles.length)
+      }
+    }
+  }, speed)
+
+  return () => clearTimeout(timer)
+}, [displayText, isDeleting, roleIndex])
 
   return (
     <section
@@ -46,7 +54,7 @@ export default function Hero() {
       {/* Background Orbs */}
       <div
         className="orb w-96 h-96 top-1/4 -left-24 opacity-20"
-        style={{ background: 'radial-gradient(circle, #00D4FF 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #00D4FF 0%, transparent 90%)' }}
       />
       <div
         className="orb w-80 h-80 bottom-1/4 -right-20 opacity-15"
@@ -60,7 +68,7 @@ export default function Hero() {
       {/* Diagonal accent line */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
-          className="absolute top-0 left-0 w-full h-full opacity-5"
+          className="absolute top- left-0 w-full h-full opacity-5"
           style={{
             background: 'linear-gradient(135deg, transparent 45%, rgba(0,212,255,0.3) 50%, transparent 55%)',
           }}
@@ -94,16 +102,16 @@ export default function Hero() {
           </div>
 
           <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-lg mb-10 font-light">
-            IT Professional with 1+ years of experience in enterprise infrastructure, bridging the gap between desktop engineering, telecommunications, and cybersecurity. I specialize in endpoint security deployment, network operations, and proactive incident response.
+            Electrical Engineering graduate (Specializing in Telecommunication) with 1+ year of professional experience and 3+ years of hands-on work in telecommunications, network operations, and enterprise IT infrastructure.
           </p>
 
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 mb-10">
             {[
-              { value: '1+', label: 'Years Exp.' },
+              { value: '3+', label: 'Years Exp.' },
               { value: '6+', label: 'Projects' },
               { value: '3', label: 'Certifications' },
-              { value: '3.95', label: 'GPA' },
+              { value: '2', label: 'Companies' },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div
@@ -135,7 +143,7 @@ export default function Hero() {
               className="px-8 py-3 neon-border text-neon-blue font-semibold rounded text-sm tracking-wider hover:bg-neon-blue/10 transition-all duration-300"
               style={{ fontFamily: 'var(--font-orbitron)' }}
             >
-              Contact Me
+              Get in Touch
             </button>
           </div>
         </div>
@@ -145,7 +153,7 @@ export default function Hero() {
           <div className="relative">
             {/* Hexagon glow ring */}
             <div
-              className="absolute inset-0 scale-110 rounded-full animate-pulse-neon"
+              className="absolute inset-0 scale-110 clip-hex animate-pulse-neon"
               style={{
                 background: 'linear-gradient(135deg, rgba(0,212,255,0.3) 0%, rgba(123,47,255,0.3) 100%)',
               }}
@@ -163,10 +171,10 @@ export default function Hero() {
             {/* Photo container */}
             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden neon-border">
               <Image
-                src="/profile.png"
+                src="/profile.jpg"
                 alt="Okta Arianta"
                 fill
-                className="object-cover object-top"
+                className="object-cover"
                 priority
               />
               {/* Overlay shimmer */}
@@ -189,7 +197,7 @@ export default function Hero() {
               ◉ Cybersecurity
             </div>
             <div
-              className="absolute -top-2 -left-4 px-3 py-2 rounded neon-border text-xs text-slate-400 backdrop-blur-sm"
+              className="absolute -top-3 -left-4 px-3 py-2 rounded neon-border text-xs text-slate-400 backdrop-blur-sm"
               style={{
                 background: 'rgba(5,13,21,0.9)',
                 fontFamily: 'var(--font-jetbrains)',
